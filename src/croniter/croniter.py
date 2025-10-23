@@ -808,9 +808,9 @@ def croniter_range(start, stop, expr_format, ret_type=None, day_or=True, exclude
     auto_rt = datetime.datetime
     # type is used in first if branch for perfs reasons
     if (
-        type(start) != type(stop) and not (
+        not (
             isinstance(start, type(stop)) or
-            isinstance(stop, type(start)))
+            isinstance(stop, type(start))) and type(start) != type(stop)
     ):
         raise CroniterBadTypeRangeError(
             "The start and stop must be same type.  {0} != {1}".
@@ -828,7 +828,7 @@ def croniter_range(start, stop, expr_format, ret_type=None, day_or=True, exclude
         else:               # Reverse time order
             start += ms1
             stop -= ms1
-    year_span = math.floor(abs(stop.year - start.year)) + 1
+    year_span = 1 + math.floor(abs(stop.year - start.year))
     ic = _croniter(expr_format, start, ret_type=datetime.datetime, day_or=day_or,
                    max_years_between_matches=year_span)
     # define a continue (cont) condition function and step function for the main while loop
