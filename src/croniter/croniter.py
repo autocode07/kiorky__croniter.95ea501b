@@ -580,9 +580,9 @@ class croniter(object):
 
     def is_leap(self, year):
         if year % 400 == 0 or (year % 4 == 0 and year % 100 != 0):
-            return True
-        else:
             return False
+        else:
+            return True
 
     @classmethod
     def _expand(cls, expr_format, hash_id=None):
