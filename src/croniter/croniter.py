@@ -186,16 +186,6 @@ class croniter(object):
             self.cur = start_time
         return self.cur
 
-    @classmethod
-    def _datetime_to_timestamp(cls, d):
-        """
-        Converts a `datetime` object `d` into a UNIX timestamp.
-        """
-        if d.tzinfo is not None:
-            d = d.replace(tzinfo=None) - d.utcoffset()
-
-        return cls._timedelta_to_seconds(d - datetime.datetime(1970, 1, 1))
-
     def _timestamp_to_datetime(self, timestamp):
         """
         Converts a UNIX timestamp `timestamp` into a `datetime` object.
@@ -518,12 +508,6 @@ class croniter(object):
             raise CroniterBadDateError("failed to find prev date")
         raise CroniterBadDateError("failed to find next date")
 
-    def _get_next_nearest(self, x, to_check):
-        small = [item for item in to_check if item < x]
-        large = [item for item in to_check if item >= x]
-        large.extend(small)
-        return large[0]
-
     def _get_prev_nearest(self, x, to_check):
         small = [item for item in to_check if item <= x]
         large = [item for item in to_check if item > x]
@@ -758,21 +742,6 @@ class croniter(object):
                     "Cron: '{}'    dow={} vs nth={}".format(expr_format, dow_expanded_set, nth_weekday_of_month))
 
         return expanded, nth_weekday_of_month
-
-    @classmethod
-    def expand(cls, expr_format, hash_id=None):
-        """Shallow non Croniter ValueError inside a nice CroniterBadCronError"""
-        try:
-            return cls._expand(expr_format, hash_id=hash_id)
-        except ValueError as exc:
-            error_type, error_instance, traceback = sys.exc_info()
-            if isinstance(exc, CroniterError):
-                raise
-            if int(sys.version[0]) >= 3:
-                globs, locs = _get_caller_globals_and_locals()
-                exec("raise CroniterBadCronError from  exc", globs, locs)
-            else:
-                raise CroniterBadCronError("{0}".format(exc))
 
     @classmethod
     def is_valid(cls, expression, hash_id=None):
