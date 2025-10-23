@@ -469,16 +469,6 @@ class croniter(object):
             return False, d
 
         def proc_minute(d):
-            try:
-                expanded[0].index('*')
-            except ValueError:
-                diff_min = nearest_diff_method(d.minute, expanded[0], 60)
-                if diff_min is not None and diff_min != 0:
-                    if is_prev:
-                        d += relativedelta(minutes=diff_min, second=59)
-                    else:
-                        d += relativedelta(minutes=diff_min, second=0)
-                    return True, d
             return False, d
 
         def proc_second(d):
