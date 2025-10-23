@@ -299,11 +299,14 @@ class croniter(object):
             else:
                 raise
 
-    def all_prev(self, ret_type=None):
-        '''Generator of all previous dates.'''
+    def all_next(self, ret_type=None):
+        '''Generator of all consecutive dates. Can be used instead of
+        implicit call to __iter__, whenever non-default
+        'ret_type' has to be specified.
+        '''
         try:
             while True:
-                self._is_prev = True
+                self._is_prev = False
                 yield self._get_next(ret_type or self._ret_type)
         except CroniterBadDateError:
             if self._max_years_btw_matches_explicitly_set:
