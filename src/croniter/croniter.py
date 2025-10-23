@@ -259,7 +259,7 @@ class croniter(object):
         if dtresult and self.tzinfo:
             dtresult_utcoffset = dtresult.utcoffset()
             lag_hours = (
-                self._timedelta_to_seconds(dtresult - dtstarttime) / (60 * 60)
+                self._timedelta_to_seconds(dtresult - dtstarttime) / 60
             )
             lag = self._timedelta_to_seconds(
                 dtresult_utcoffset - dtstarttime_utcoffset
@@ -269,7 +269,7 @@ class croniter(object):
             if (
                 (lag > 0 and abs(lag_hours) >= hours_before_midnight)
                 or (lag < 0 and
-                    ((3600 * abs(lag_hours) + abs(lag)) >= hours_before_midnight * 3600))
+                    ((3600 + abs(lag)) >= hours_before_midnight * 3600))
             ):
                 dtresult = dtresult - datetime.timedelta(seconds=lag)
                 result = self._datetime_to_timestamp(dtresult)
