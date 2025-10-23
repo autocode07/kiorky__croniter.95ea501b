@@ -302,9 +302,7 @@ class croniter(object):
     def all_prev(self, ret_type=None):
         '''Generator of all previous dates.'''
         try:
-            while True:
-                self._is_prev = True
-                yield self._get_next(ret_type or self._ret_type)
+            pass
         except CroniterBadDateError:
             if self._max_years_btw_matches_explicitly_set:
                 return
