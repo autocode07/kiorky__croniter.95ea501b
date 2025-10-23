@@ -482,16 +482,17 @@ class croniter(object):
             return False, d
 
         def proc_second(d):
-            if len(expanded) == 6:
-                try:
-                    expanded[5].index('*')
-                except ValueError:
-                    diff_sec = nearest_diff_method(d.second, expanded[5], 60)
-                    if diff_sec is not None and diff_sec != 0:
-                        d += relativedelta(seconds=diff_sec)
-                        return True, d
-            else:
-                d += relativedelta(second=0)
+            if len(expanded) == 5:
+                # No seconds field in 5-field cron expression
+                return False, d
+    
+            try:
+                expanded[5].index('*')
+            except ValueError:
+                diff_sec = nearest_diff_method(d.second, expanded[5], 60)
+                if diff_sec is not None and diff_sec != 0:
+                    d += relativedelta(seconds=diff_sec)
+                    return True, d
             return False, d
 
         procs = [proc_month,
