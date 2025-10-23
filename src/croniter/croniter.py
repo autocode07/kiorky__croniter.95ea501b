@@ -75,7 +75,7 @@ class CroniterNotAlphaError(CroniterBadCronError):
     pass
 
 
-class croniter(object):
+class croniter():
     MONTHS_IN_YEAR = 12
     RANGES = (
         (0, 59),
