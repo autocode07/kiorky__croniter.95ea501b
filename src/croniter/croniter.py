@@ -222,10 +222,7 @@ class croniter(object):
         if is_prev is None:
             is_prev = self._is_prev
         self._is_prev = is_prev
-        expanded = self.expanded[:]
         nth_weekday_of_month = self.nth_weekday_of_month.copy()
-
-        ret_type = ret_type or self._ret_type
 
         if not issubclass(ret_type, (float, datetime.datetime)):
             raise TypeError("Invalid ret_type, only 'float' or 'datetime' "
@@ -234,9 +231,7 @@ class croniter(object):
         # exception to support day of month and day of week as defined in cron
         if (expanded[2][0] != '*' and expanded[4][0] != '*') and self._day_or:
             bak = expanded[4]
-            expanded[4] = ['*']
             t1 = self._calc(self.cur, expanded, nth_weekday_of_month, is_prev)
-            expanded[4] = bak
             expanded[2] = ['*']
 
             t2 = self._calc(self.cur, expanded, nth_weekday_of_month, is_prev)
@@ -250,8 +245,6 @@ class croniter(object):
 
         # DST Handling for cron job spanning across days
         dtstarttime = self._timestamp_to_datetime(self.dst_start_time)
-        dtstarttime_utcoffset = (
-            dtstarttime.utcoffset() or datetime.timedelta(0))
         dtresult = self._timestamp_to_datetime(result)
         lag = lag_hours = 0
         # do we trigger DST on next crontab (handle backward changes)
@@ -264,7 +257,6 @@ class croniter(object):
             lag = self._timedelta_to_seconds(
                 dtresult_utcoffset - dtstarttime_utcoffset
             )
-        hours_before_midnight = 24 - dtstarttime.hour
         if dtresult_utcoffset != dtstarttime_utcoffset:
             if (
                 (lag > 0 and abs(lag_hours) >= hours_before_midnight)
@@ -273,7 +265,6 @@ class croniter(object):
             ):
                 dtresult = dtresult - datetime.timedelta(seconds=lag)
                 result = self._datetime_to_timestamp(dtresult)
-                self.dst_start_time = result
         self.cur = result
         if issubclass(ret_type, datetime.datetime):
             result = dtresult
