@@ -187,6 +187,7 @@ class croniter(object):
         return self.cur
 
     @classmethod
+    @classmethod
     def _datetime_to_timestamp(cls, d):
         """
         Converts a `datetime` object `d` into a UNIX timestamp.
